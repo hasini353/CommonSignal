@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* =====================================================================
+   COMMONSIGNAL DUAL THEME SYSTEM
+   Default: Everyday Workspace (Light)
+   Optional: Control Room (Dark)
+   ===================================================================== */
+
+:root,
+html.light {
+  color-scheme: light;
+  --cs-bg: #f7f7fb;
+  --cs-surface: #ffffff;
+  --cs-surface-2: #f0eff8;
+  --cs-surface-3: #e9e7f5;
+  --cs-surface-hover: #f5f3fc;
+  --cs-surface-sunken: #f4f3fa;
+  --cs-border: #e7e5ef;
+  --cs-border-strong: #d5d1e4;
+  --cs-text: #171727;
+  --cs-text-secondary: #5a5a70;
+  --cs-text-muted: #7f7f96;
+  --cs-primary: #7653e8;
+  --cs-primary-hover: #6542d8;
+  --cs-primary-soft: #eee9ff;
+  --cs-primary-border: #d5c7ff;
+  --cs-primary-text: #5b38cc;
+  --cs-accent: #956dfa;
+  --cs-blue: #3b6de8;
+  --cs-blue-soft: #ebf1ff;
+  --cs-blue-border: #c9d9ff;
+  --cs-blue-text: #2754c5;
+  --cs-success: #169b72;
+  --cs-success-soft: #e6f7f1;
+  --cs-success-border: #b8e7d6;
+  --cs-success-text: #0f7657;
+  --cs-warning: #c78a27;
+  --cs-warning-soft: #fdf4e3;
+  --cs-warning-border: #f0d7a2;
+  --cs-warning-text: #946212;
+  --cs-critical: #db5365;
+  --cs-critical-soft: #fdecef;
+  --cs-critical-border: #f4c2ca;
+  --cs-critical-text: #b22d40;
+  --cs-grid-line: rgba(118, 83, 232, 0.06);
+  --cs-chart-grid: #eceaf4;
+  --cs-chart-tick: #6c6c82;
+  --cs-radial-accent: rgba(118, 83, 232, 0.08);
+  --cs-header-bg: rgba(255, 255, 255, 0.9);
+  --cs-sidebar-bg: #ffffff;
+  --cs-backdrop: rgba(23, 23, 39, 0.42);
+  --cs-shadow-card: 0 1px 2px rgba(23, 23, 39, 0.03), 0 4px 14px rgba(118, 83, 232, 0.03);
+  --cs-shadow-pop: 0 16px 40px rgba(23, 23, 39, 0.14), 0 2px 8px rgba(23, 23, 39, 0.06);
+  --cs-scroll-track: rgba(231, 229, 239, 0.48);
+  --cs-scroll-thumb: rgba(127, 127, 150, 0.36);
+  --cs-scroll-thumb-hover: rgba(118, 83, 232, 0.52);
+  --cs-scroll-thumb-active: rgba(118, 83, 232, 0.78);
+}
+
+html.dark {
+  color-scheme: dark;
+  --cs-bg: #0b0b12;
+  --cs-surface: #12121d;
+  --cs-surface-2: #191928;
+  --cs-surface-3: #222236;
+  --cs-surface-hover: #1b1a2d;
+  --cs-surface-sunken: #0e0e18;
+  --cs-border: #26253b;
+  --cs-border-strong: #373554;
+  --cs-text: #f5f3ff;
+  --cs-text-secondary: #a8a6bf;
+  --cs-text-muted: #7a7893;
+  --cs-primary: #8557f6;
+  --cs-primary-hover: #966df8;
+  --cs-primary-soft: rgba(133, 87, 246, 0.16);
+  --cs-primary-border: rgba(133, 87, 246, 0.42);
+  --cs-primary-text: #ccb3ff;
+  --cs-accent: #a875ff;
+  --cs-blue: #5b8cff;
+  --cs-blue-soft: rgba(91, 140, 255, 0.14);
+  --cs-blue-border: rgba(91, 140, 255, 0.36);
+  --cs-blue-text: #9ebbff;
+  --cs-success: #30c995;
+  --cs-success-soft: rgba(48, 201, 149, 0.12);
+  --cs-success-border: rgba(48, 201, 149, 0.32);
+  --cs-success-text: #6de3bb;
+  --cs-warning: #f0b65a;
+  --cs-warning-soft: rgba(240, 182, 90, 0.12);
+  --cs-warning-border: rgba(240, 182, 90, 0.34);
+  --cs-warning-text: #f6cd8a;
+  --cs-critical: #f16d78;
+  --cs-critical-soft: rgba(241, 109, 120, 0.14);
+  --cs-critical-border: rgba(241, 109, 120, 0.36);
+  --cs-critical-text: #f9a5ac;
+  --cs-grid-line: rgba(133, 87, 246, 0.065);
+  --cs-chart-grid: #232237;
+  --cs-chart-tick: #8c8aa4;
+  --cs-radial-accent: rgba(133, 87, 246, 0.15);
+  --cs-header-bg: rgba(11, 11, 18, 0.9);
+  --cs-sidebar-bg: #0e0e18;
+  --cs-backdrop: rgba(0, 0, 0, 0.7);
+  --cs-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --cs-shadow-pop: 0 20px 50px rgba(0, 0, 0, 0.65);
+  --cs-scroll-track: rgba(38, 37, 59, 0.36);
+  --cs-scroll-thumb: rgba(156, 154, 179, 0.26);
+  --cs-scroll-thumb-hover: rgba(168, 117, 255, 0.48);
+  --cs-scroll-thumb-active: rgba(168, 117, 255, 0.76);
+}
+
+html,
+body {
+  background-color: var(--cs-bg);
+  color: var(--cs-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* =====================================================================
+   SHARED COMMONSIGNAL SCROLLBAR SYSTEM (Chromium, WebKit, Firefox)
+   Thin 6px rounded thumb, soft track, subtle purple hover/active state.
+   ===================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cs-scroll-thumb) var(--cs-scroll-track);
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--cs-scroll-track);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--cs-scroll-thumb);
+  border-radius: 9999px;
+  transition: background-color 150ms ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--cs-scroll-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--cs-scroll-thumb-active);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.cs-scroll-container {
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.cs-card-shadow {
+  box-shadow: var(--cs-shadow-card);
+}
+
+.cs-pop-shadow {
+  box-shadow: var(--cs-shadow-pop);
+}
+
+.bg-signal-grid {
+  background-image:
+    linear-gradient(to right, var(--cs-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cs-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-signal-radial {
+  background-image: radial-gradient(
+    ellipse 58% 52% at 50% 0%,
+    var(--cs-radial-accent),
+    transparent 74%
+  );
+}
+
+@keyframes signal-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+.animate-signal-ring {
+  animation: signal-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes waveform-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-waveform-bar {
+  transform-origin: center;
+  animation: waveform-bar 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-signal-ring,
+  .animate-waveform-bar {
+    animation: none !important;
+  }
+  html,
+  .cs-scroll-container {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
